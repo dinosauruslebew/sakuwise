@@ -7,7 +7,6 @@ import {
   LayoutGrid,
   CalendarDays,
   Receipt,
-  Sparkles,
   Bell,
   Target,
   SlidersHorizontal,
@@ -55,8 +54,7 @@ export default function Sidebar({
   const navItems = [
     { id: "overview", label: "Overview", icon: LayoutGrid },
     { id: "budget", label: "Monthly budget", icon: CalendarDays },
-    { id: "expenses", label: "Expenses", icon: Receipt },
-    { id: "ai", label: "AI assistant", icon: Sparkles },
+    { id: "expenses", label: "Transactions", icon: Receipt },
     { id: "bills", label: "Bills & reminders", icon: Bell },
     { id: "savings", label: "Savings goals", icon: Target },
   ];
@@ -81,7 +79,7 @@ export default function Sidebar({
 
       {/* Sidebar Container: Fixed height with flex-col & overflow management */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 h-screen max-h-screen bg-[#FAF8F5] border-r border-[#E8ECE8] flex flex-col justify-between p-4 sm:p-5 transition-transform duration-300 ease-in-out md:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 h-screen max-h-screen bg-[#f7f5e9] border-r border-[#E8ECE8] flex flex-col justify-between p-4 sm:p-5 transition-transform duration-300 ease-in-out md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -124,20 +122,7 @@ export default function Sidebar({
         {/* 2. Bottom Section: Motivation, Settings, Help & Profile (Always Pinned & Fully Visible) */}
         <div className="flex-shrink-0 pt-3 border-t border-[#EDF1EE] space-y-3 bg-[#FAF8F5]">
           
-          {/* Motivational Card */}
-          <div className="bg-[#EBF1EC] rounded-xl p-3 border border-[#DCE5DE]">
-            <div className="flex items-center gap-2 mb-1">
-              <div className="w-5 h-5 rounded-md bg-white/80 flex items-center justify-center text-[#244833]">
-                <Sparkles className="w-3 h-3 text-[#E08C38] fill-[#E08C38]" />
-              </div>
-              <p className="text-[11px] font-bold text-[#1E3A2B] leading-tight">
-                Your future self will thank you.
-              </p>
-            </div>
-            <p className="text-[11px] text-[#5C7063] leading-tight">
-              A little saved goes a long way.
-            </p>
-          </div>
+         
 
           {/* Settings & Help */}
           <div className="space-y-0.5">

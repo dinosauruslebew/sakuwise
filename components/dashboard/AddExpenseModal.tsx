@@ -104,11 +104,11 @@ export default function AddTransactionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#DCE4DD] animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="relative w-full max-w-md max-h-[90vh] flex flex-col bg-white rounded-3xl shadow-2xl border border-[#DCE4DD] overflow-hidden animate-in zoom-in-95 duration-150">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#F0F4F0]">
+        <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3 border-b border-[#F0F4F0] flex-shrink-0">
           <div>
             <h3 className="text-base font-bold text-[#1E3A2B]">Record Transaction</h3>
             <p className="text-xs text-[#718576]">Log your everyday cash flow with precision.</p>
@@ -124,7 +124,7 @@ export default function AddTransactionModal({
         </div>
 
         {savedSuccess ? (
-          <div className="py-12 flex flex-col items-center justify-center text-center">
+          <div className="py-12 px-6 flex flex-col items-center justify-center text-center">
             <div className="w-12 h-12 rounded-full bg-[#E7F6EC] text-[#20743E] flex items-center justify-center mb-3">
               <Check className="w-6 h-6 stroke-[3]" />
             </div>
@@ -138,7 +138,9 @@ export default function AddTransactionModal({
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+          <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4 pr-2 sm:pr-4">
             
             {/* Top Toggle: [ Expense ] & [ Income ] */}
             <div className="grid grid-cols-2 p-1 bg-[#F0F4F1] rounded-2xl">
@@ -155,7 +157,7 @@ export default function AddTransactionModal({
                 }`}
               >
                 <ArrowDownCircle className="w-4 h-4" />
-                <span>Expense (Pengeluaran)</span>
+                <span>Expense</span>
               </button>
 
               <button
@@ -171,7 +173,7 @@ export default function AddTransactionModal({
                 }`}
               >
                 <ArrowUpCircle className="w-4 h-4" />
-                <span>Income (Pemasukan)</span>
+                <span>Income</span>
               </button>
             </div>
 
@@ -303,9 +305,10 @@ export default function AddTransactionModal({
                 {error}
               </p>
             )}
+            </div>
 
-            {/* Buttons */}
-            <div className="pt-2 flex items-center justify-between gap-3">
+            {/* Sticky Footer Buttons */}
+            <div className="sticky bottom-0 bg-white px-5 sm:px-6 pt-3 pb-4 border-t border-gray-100 z-10 flex items-center justify-between gap-3 flex-shrink-0">
               <button
                 type="button"
                 onClick={handleClose}

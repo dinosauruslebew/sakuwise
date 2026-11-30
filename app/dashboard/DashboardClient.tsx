@@ -17,15 +17,24 @@ export default function DashboardClient() {
   const [activeTab, setActiveTab] = useState<string>("overview");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [addExpenseModalOpen, setAddExpenseModalOpen] = useState(false);
+  const [simulationMode, setSimulationMode] = useState(false);
 
   const renderActiveView = () => {
     switch (activeTab) {
       case "budget":
         return <MonthlyBudgetView />;
       case "expenses":
-        return <ExpensesView />;
+        return (
+          <ExpensesView
+            onOpenAddExpense={() => setAddExpenseModalOpen(true)}
+          />
+        );
       case "ai":
-        return <AIAssistantView />;
+        return (
+          <AIAssistantView
+            onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
+          />
+        );
       case "bills":
         return <BillsView />;
       case "savings":
@@ -39,6 +48,8 @@ export default function DashboardClient() {
           <OverviewView
             onSwitchTab={setActiveTab}
             onOpenAddExpense={() => setAddExpenseModalOpen(true)}
+            simulationMode={simulationMode}
+            onToggleSimulation={() => setSimulationMode((prev) => !prev)}
           />
         );
     }
@@ -55,16 +66,35 @@ export default function DashboardClient() {
       />
 
       {/* 2. Main Content Area (Right) */}
-      <div className="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <div
+        className={`flex-1 min-w-0 w-full max-w-full md:pl-64 flex flex-col min-h-screen overflow-x-hidden transition-colors duration-200 ${
+          activeTab === "overview" || activeTab === "bills"
+            ? "bg-[#EAE5D8]"
+            : activeTab === "savings"
+            ? "bg-[#F5F4EE]"
+            : activeTab === "ai"
+            ? "bg-[#FAF8F5] md:bg-[#EAE5D8]"
+            : "bg-[#FAF8F5]"
+        }`}
+      >
         {/* Top Header */}
         <Header
           activeTab={activeTab}
+          onSelectTab={setActiveTab}
           onOpenAddExpense={() => setAddExpenseModalOpen(true)}
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
+          simulationMode={simulationMode}
+          onToggleSimulation={() => setSimulationMode((prev) => !prev)}
         />
 
         {/* Dynamic View Body */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main
+          className={`flex-1 w-full max-w-7xl mx-auto overflow-x-hidden ${
+            activeTab === "ai"
+              ? "p-0 md:p-5 lg:p-6 flex flex-col"
+              : "p-3.5 sm:p-6 lg:p-7"
+          }`}
+        >
           {renderActiveView()}
         </main>
       </div>

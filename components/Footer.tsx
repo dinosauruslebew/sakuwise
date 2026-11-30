@@ -1,161 +1,92 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Logo from "./Logo";
-import { ArrowRight, Check } from "lucide-react";
 
-export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+interface FooterProps {
+  onOpenHowItWorks?: () => void;
+}
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
-
+export default function Footer({ onOpenHowItWorks }: FooterProps) {
   return (
-    <footer className="bg-[#1E3A2B] text-white pt-16 pb-12 overflow-hidden">
+    <footer className="bg-gradient-to-b from-[#2A7C43] via-[#1F6B36] to-[#165429] text-white pt-14 pb-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-16">
-          
-          {/* Left Column: Logo in White Card & Slogan */}
-          <div className="lg:col-span-4 flex flex-col items-start">
-            {/* White card container for Sakuwise Logo */}
-            <div className="bg-white rounded-2xl px-5 py-3.5 shadow-sm inline-flex">
-              <Logo />
-            </div>
-
-            {/* Slogan */}
-            <div className="mt-8">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
-                Smart money, <br />
-                peaceful life.
-              </h3>
-            </div>
-          </div>
-
-          {/* Middle Links Column 1: Product */}
-          <div className="lg:col-span-2">
-            <h4 className="text-sm font-semibold text-white/90 tracking-wide mb-4">
-              Product
-            </h4>
-            <ul className="space-y-3 text-sm text-[#B4CEBD]">
-              <li>
-                <a href="#fitur" className="hover:text-white transition-colors">
-                  Features
-                </a>
-              </li>
-              <li>
-                <a href="#fitur" className="hover:text-white transition-colors">
-                  Budget Pockets
-                </a>
-              </li>
-              <li>
-                <a href="#fitur" className="hover:text-white transition-colors">
-                  Savings Goals
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Middle Links Column 2: Company */}
-          <div className="lg:col-span-2">
-            <h4 className="text-sm font-semibold text-white/90 tracking-wide mb-4">
-              Company
-            </h4>
-            <ul className="space-y-3 text-sm text-[#B4CEBD]">
-              <li>
-                <a href="#tentang" className="hover:text-white transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#cara-kerja" className="hover:text-white transition-colors">
-                  How It Works
-                </a>
-              </li>
-              <li>
-                <a href="#keamanan" className="hover:text-white transition-colors">
-                  Security
-                </a>
-              </li>
-              <li>
-                <a href="#bantuan" className="hover:text-white transition-colors">
-                  Help Center
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Right Column: Newsletter Subscription */}
-          <div className="lg:col-span-4">
-            <h4 className="text-base font-bold text-white tracking-tight mb-2">
-              Wise financial tips delivered.
-            </h4>
-            <p className="text-sm text-[#B4CEBD] leading-relaxed mb-5">
-              Practical tips and insights delivered straight to your inbox. High signal, zero noise.
+        {/* Top Dark Green CTA Card */}
+        <div className="bg-[#23432F] border border-[#345C43] rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+              Know what you can spend today.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-emerald-100/80 leading-relaxed">
+              Join thousands of Indonesian students taking control of their
+              monthly allowance without the spreadsheet headache.
             </p>
+          </div>
 
-            {subscribed ? (
-              <div className="bg-[#2A4F3B] border border-[#3E6C53] rounded-2xl p-4 flex items-center gap-3 text-sm text-emerald-200">
-                <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center flex-shrink-0">
-                  <Check className="w-4 h-4 stroke-[3]" />
-                </div>
-                <span>Thank you! You have subscribed to our newsletter.</span>
-              </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
+            <a
+              href="/signup"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-[#1E3A2B] bg-[#E5A93B] hover:bg-[#D99B2B] transition-colors shadow-sm"
+            >
+              Get Started Free
+            </a>
+            {onOpenHowItWorks ? (
+              <button
+                type="button"
+                onClick={onOpenHowItWorks}
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
+              >
+                See How It Works
+              </button>
             ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2.5">
-                <div className="relative flex items-center bg-white rounded-xl p-1.5 shadow-md">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email address"
-                    className="w-full bg-transparent px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="flex-shrink-0 px-4 py-2 rounded-lg text-xs font-semibold bg-[#224431] text-white hover:bg-[#163323] transition-colors flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>Subscribe</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-                <p className="text-[11px] text-[#8BA493]">
-                  By subscribing, you agree to our{" "}
-                  <a
-                    href="#privasi"
-                    className="underline hover:text-white transition-colors"
-                  >
-                    Privacy Policy
-                  </a>
-                  .
-                </p>
-              </form>
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
+              >
+                See How It Works
+              </a>
             )}
           </div>
-
         </div>
 
-        {/* Bottom Sub-bar */}
-        <div className="pt-8 border-t border-[#294B37] flex flex-col sm:flex-row items-center justify-between text-xs text-[#8BA493] gap-4">
-          <p>© 2026 Sakuwise. All rights reserved.</p>
-          <div className="flex items-center space-x-6">
-            <a href="#privasi" className="hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#syarat" className="hover:text-white transition-colors">
-              Terms of Service
-            </a>
+        {/* Middle Row: Logo Pill + Links */}
+        <div className="mt-14 pb-8 border-b border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          {/* Cream Logo Pill matching logo background */}
+          <div className="bg-[#f7f5e9] rounded-2xl px-4 py-2 shadow-xs inline-flex">
+            <Logo size="md" />
           </div>
+
+          {/* Footer Navigation Links */}
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-emerald-100/85"
+          >
+            <a href="#methodology" className="hover:text-white transition-colors">
+              Methodology
+            </a>
+            <a href="#features" className="hover:text-white transition-colors">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">
+              How It Works
+            </a>
+            <a href="#testimonials" className="hover:text-white transition-colors">
+              Student Proof
+            </a>
+            <a href="/login" className="hover:text-white transition-colors">
+              Log In
+            </a>
+          </nav>
         </div>
 
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-emerald-100/75">
+          <p>
+            &copy; 2026 SakuWise. Designed for students who value their peace of
+            mind.
+          </p>
+          <p>Built for Indonesian students • Always free to start</p>
+        </div>
       </div>
     </footer>
   );

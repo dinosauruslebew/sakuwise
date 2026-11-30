@@ -13,21 +13,20 @@ export default function Logo({
   className = "",
   size = "md",
 }: LogoProps) {
-  // Enhanced, prominent logo dimensions for crisp readability
   const sizeClasses = {
-    sm: "h-10 sm:h-11",
-    md: "h-12 sm:h-14",
-    lg: "h-14 sm:h-16",
-    xl: "h-20 sm:h-24",
+    sm: "h-11 sm:h-12",
+    md: "h-14 sm:h-16",
+    lg: "h-16 sm:h-20",
+    xl: "h-24 sm:h-28",
   };
 
   return (
     <div className={`inline-flex items-center select-none ${className}`}>
       <Image
-        src="/logo.png"
+        src="/logo-sakuwise.jpg"
         alt="Sakuwise - Manage your money, wisely"
-        width={826}
-        height={302}
+        width={1200}
+        height={430}
         priority
         className={`${sizeClasses[size]} w-auto object-contain transition-transform duration-200 hover:scale-[1.02]`}
       />

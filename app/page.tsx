@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import DailyEquationSection from "@/components/DailyEquationSection";
 import FeaturesSection from "@/components/FeaturesSection";
-import SecuritySection from "@/components/SecuritySection";
+import HowItWorksSection from "@/components/HowItWorksSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
 import HowItWorksModal from "@/components/HowItWorksModal";
 
@@ -12,7 +14,7 @@ export default function Home() {
   const [howItWorksOpen, setHowItWorksOpen] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#FAF8F5] text-[#1E3A2B] overflow-x-hidden">
+    <div className="flex flex-col min-h-screen bg-[#FAF8F5] text-[#1E3A2B] overflow-x-clip">
       {/* Top Navbar */}
       <Navbar onOpenHowItWorks={() => setHowItWorksOpen(true)} />
 
@@ -21,17 +23,21 @@ export default function Home() {
         {/* 1. Hero Section */}
         <HeroSection onOpenHowItWorks={() => setHowItWorksOpen(true)} />
 
-        {/* 2. Feature Section (Satu tempat, lebih banyak kendali) */}
-        <FeaturesSection
-          onSelectFeature={() => setHowItWorksOpen(true)}
-        />
+        {/* 2. The Daily Spending Equation */}
+        <DailyEquationSection />
 
-        {/* 3. Security Section */}
-        <SecuritySection />
+        {/* 3. Built for Student Life (Bento Grid + SakuBot + Bills Banner) */}
+        <FeaturesSection onSelectFeature={() => setHowItWorksOpen(true)} />
+
+        {/* 4. Master Your Allowance in Three Deliberate Steps */}
+        <HowItWorksSection />
+
+        {/* 5. Student Community Testimonials */}
+        <TestimonialsSection />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      {/* Bottom CTA + Footer */}
+      <Footer onOpenHowItWorks={() => setHowItWorksOpen(true)} />
 
       {/* Interactive Walkthrough Modal */}
       <HowItWorksModal

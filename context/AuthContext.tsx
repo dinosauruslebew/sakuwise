@@ -17,12 +17,19 @@ interface AuthResponse {
   error?: string;
 }
 
+export interface GoogleProfileInput {
+  id?: string;
+  name: string;
+  email: string;
+  avatar?: string;
+}
+
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
   loginWithEmail: (email: string, pass: string, remember?: boolean) => Promise<AuthResponse>;
   signUpWithEmail: (name: string, email: string, pass: string) => Promise<AuthResponse>;
-  loginWithGoogle: () => Promise<void>;
+  loginWithGoogle: (googleProfile?: GoogleProfileInput) => Promise<void>;
   logout: () => void;
 }
 
@@ -58,8 +65,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Load existing session & registered accounts from storage
   useEffect(() => {
     try {
-      // 1. Load active session
-      const stored = localStorage.getItem("sakuwise_auth_user");
+      // 1. Load active session (check both localStorage and sessionStorage)
+      const stored =
+        localStorage.getItem("sakuwise_auth_user") ||
+        sessionStorage.getItem("sakuwise_auth_user");
       if (stored) {
         setUser(JSON.parse(stored));
       } else {
@@ -81,6 +90,46 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       console.error("Failed to load auth session", e);
     } finally {
       setIsLoading(false);
+    }
+
+    // 3. Sync Supabase OAuth session (e.g. after Google OAuth redirect)
+    if (isSupabaseConfigured && supabase) {
+      const syncSupabaseUser = (sbUser: {
+        id: string;
+        email?: string;
+        user_metadata?: Record<string, string>;
+      }) => {
+        const googleUser: User = {
+          id: sbUser.id,
+          name:
+            sbUser.user_metadata?.full_name ||
+            sbUser.user_metadata?.name ||
+            sbUser.email?.split("@")[0] ||
+            "Google User",
+          email: sbUser.email || "",
+          avatar: sbUser.user_metadata?.avatar_url || sbUser.user_metadata?.picture,
+          role: "Google account",
+        };
+        rememberRef.current = true;
+        ensureGoogleProfileSaved(googleUser);
+        saveSession(googleUser);
+      };
+
+      supabase.auth.getSession().then(({ data }) => {
+        if (data.session?.user) {
+          syncSupabaseUser(data.session.user);
+        }
+      });
+
+      const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (session?.user) {
+          syncSupabaseUser(session.user);
+        }
+      });
+
+      return () => {
+        authListener.subscription.unsubscribe();
+      };
     }
   }, []);
 
@@ -104,8 +153,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const other = rememberRef.current ? sessionStorage : localStorage;
       target.setItem(key, JSON.stringify(userData));
       other.removeItem(key);
+      if (typeof document !== "undefined") {
+        const maxAge = rememberRef.current ? "; max-age=2592000" : "";
+        document.cookie = `sakuwise_session=1; path=/${maxAge}; SameSite=Lax`;
+      }
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  const ensureGoogleProfileSaved = (userData: User) => {
+    try {
+      const raw = localStorage.getItem("sakuwise_registered_accounts");
+      const accounts: Record<
+        string,
+        { name: string; passwordHash: string; role: string; avatar?: string; provider?: string }
+      > = raw ? JSON.parse(raw) : {};
+      const emailKey = userData.email.trim().toLowerCase();
+      if (!accounts[emailKey]) {
+        accounts[emailKey] = {
+          name: userData.name,
+          passwordHash: "",
+          role: "Google account",
+          avatar: userData.avatar,
+          provider: "google",
+        };
+        localStorage.setItem("sakuwise_registered_accounts", JSON.stringify(accounts));
+      }
+    } catch (e) {
+      console.error("Failed to persist Google profile", e);
     }
   };
 
@@ -286,8 +362,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   // 3. Google OAuth Login
-  const loginWithGoogle = async () => {
+  const loginWithGoogle = async (googleProfile?: GoogleProfileInput) => {
     setIsLoading(true);
+
+    // If a verified Google profile was provided (from Google Identity Services or account picker)
+    if (googleProfile?.email) {
+      const normalizedEmail = googleProfile.email.trim().toLowerCase();
+      const loggedUser: User = {
+        id: googleProfile.id || `google_${normalizedEmail.replace(/[^a-zA-Z0-9]/g, "_")}`,
+        name: googleProfile.name?.trim() || normalizedEmail.split("@")[0],
+        email: normalizedEmail,
+        avatar: googleProfile.avatar || "https://lh3.googleusercontent.com/a/default-user",
+        role: "Google account",
+      };
+
+      rememberRef.current = true;
+      ensureGoogleProfileSaved(loggedUser);
+      saveSession(loggedUser);
+      setIsLoading(false);
+      router.replace("/dashboard");
+      return;
+    }
 
     // If Supabase OAuth is configured
     if (isSupabaseConfigured && supabase) {
@@ -305,14 +400,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Client Google OAuth session creation (Production ready fallback)
-    await new Promise((r) => setTimeout(r, 600));
+    // Client Google OAuth session creation (Fallback)
+    await new Promise((r) => setTimeout(r, 400));
 
-    // Create or retrieve Google User session
     const googleId = `google_user_${Date.now()}`;
     const loggedUser: User = {
       id: googleId,
-      name: "Pengguna Google",
+      name: "Google User",
       email: "user@gmail.com",
       avatar: "https://lh3.googleusercontent.com/a/default-user",
       role: "Google account",
@@ -329,6 +423,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.removeItem("sakuwise_auth_user");
       sessionStorage.removeItem("sakuwise_auth_user");
+      if (typeof document !== "undefined") {
+        document.cookie = "sakuwise_session=; path=/; max-age=0; SameSite=Lax";
+      }
       rememberRef.current = true;
     } catch (e) {
       console.error(e);
