@@ -1,5 +1,5 @@
 // Bills page – matches "Bills - SakuWise.png"
-"use client";
+
 
 import Layout from "@/components/layout/Layout";
 import InfoCard from "@/components/ui/InfoCard";

@@ -5,7 +5,7 @@ import NextImage from "next/image";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
-  const { user, signOut } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <nav className="flex items-center justify-between bg-white px-6 py-4 shadow-md border-b border-gray-200">
@@ -23,7 +23,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           <span className="text-sm text-gray-600">{user.name}</span>
           <button
-            onClick={signOut}
+            onClick={logout}
             className="px-3 py-1 text-sm text-white bg-emerald-600 rounded hover:bg-emerald-700 transition"
           >
             Sign out
