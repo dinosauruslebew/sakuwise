@@ -24,6 +24,8 @@ import {
   parseISODate,
   addDays,
   type BillStatus,
+  BILL_CATEGORIES,
+  normalizeBillCategory,
 } from "@/context/FinanceContext";
 
 const MONTH_ABBR = [
@@ -55,7 +57,6 @@ function dueLabel(b: BillStatus): string {
 
 export default function BillsView() {
   const {
-    categories,
     addBill,
     setBillPaid,
     deleteBill,
@@ -69,15 +70,15 @@ export default function BillsView() {
   const [name, setName] = useState("");
   const [amountStr, setAmountStr] = useState("");
   const [dueDate, setDueDate] = useState(() => addDays(today, 7));
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(BILL_CATEGORIES[0].name);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<BillFilter>("all");
   const [tipDismissed, setTipDismissed] = useState(false);
   const [calOffset, setCalOffset] = useState(0);
 
-  const activeCategory = categories.some((c) => c.name === category)
+  const activeCategory = BILL_CATEGORIES.some((c) => c.name === category)
     ? category
-    : categories[0]?.name ?? "";
+    : BILL_CATEGORIES[0].name;
 
   const paidBills = bills.filter((b) => b.paid);
   const unpaidBills = bills.filter((b) => !b.paid);
@@ -285,8 +286,7 @@ export default function BillsView() {
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-[#DFDBD0] bg-[#FAF8F5] text-xs font-medium text-[#1E3A2B] focus:outline-none cursor-pointer"
               >
-                {categories.length === 0 && <option value="">No categories</option>}
-                {categories.map((c) => (
+                {BILL_CATEGORIES.map((c) => (
                   <option key={c.id} value={c.name}>
                     {c.name}
                   </option>
@@ -533,7 +533,7 @@ export default function BillsView() {
                           </span>
                         </div>
                         <p className="text-xs text-[#6B7F71] mt-0.5 truncate">
-                          {b.category ? `${b.category} • ` : ""}
+                          {b.category ? `${normalizeBillCategory(b.category)} • ` : ""}
                           {dueLabel(b)}
                         </p>
                       </div>

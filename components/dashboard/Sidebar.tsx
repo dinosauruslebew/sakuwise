@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Receipt,
   Bell,
+  BookOpen,
   Target,
   SlidersHorizontal,
   HelpCircle,
@@ -57,6 +58,7 @@ export default function Sidebar({
     { id: "expenses", label: "Transactions", icon: Receipt },
     { id: "bills", label: "Bills & reminders", icon: Bell },
     { id: "savings", label: "Savings goals", icon: Target },
+    { id: "cashbook", label: "Cash book", icon: BookOpen },
   ];
 
   const handleNavClick = (id: string) => {

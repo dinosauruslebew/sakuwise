@@ -255,6 +255,35 @@ function resolvePeriod(base: string, today: string): { next: string; start: stri
   return { next, start: addMonths(base, k - 1) };
 }
 
+// ---------- Bill Categories ----------
+
+export interface BillCategory {
+  id: string;
+  name: string;
+}
+
+export const BILL_CATEGORIES: BillCategory[] = [
+  { id: 'electricity',    name: 'Electricity' },
+  { id: 'water',          name: 'Water' },
+  { id: 'internet_phone', name: 'Internet & Phone' },
+  { id: 'rent',           name: 'Rent / Boarding' },
+  { id: 'installment',    name: 'Installment / Loan' },
+  { id: 'insurance',      name: 'Insurance & BPJS' },
+  { id: 'subscription',   name: 'Subscription' },
+  { id: 'tuition',        name: 'Tuition / Education' },
+  { id: 'tax',            name: 'Tax' },
+  { id: 'other',          name: 'Other' },
+];
+
+/** Normalises a saved bill category string to a valid BILL_CATEGORIES name.
+ *  Falls back to 'Other' so old data never crashes. */
+export function normalizeBillCategory(raw: string): string {
+  const match = BILL_CATEGORIES.find(
+    (c) => c.name.toLowerCase() === raw.toLowerCase()
+  );
+  return match ? match.name : 'Other';
+}
+
 // ---------- Seed (sample) data ----------
 
 function createSeed(today: string): FinanceData {
@@ -305,9 +334,9 @@ function createSeed(today: string): FinanceData {
     ],
     transactions,
     bills: [
-      { id: 'bill-seed-1', name: 'Wi-Fi subscription', amount: 100000, dueDate: addDays(today, 3), category: 'Accommodation', paid: false },
-      { id: 'bill-seed-2', name: 'Spotify & Cloud Storage', amount: 55000, dueDate: addDays(today, 6), category: 'Personal', paid: false },
-      { id: 'bill-seed-3', name: 'Electricity token', amount: 150000, dueDate: addDays(today, -10), category: 'Accommodation', paid: true, paidDate: addDays(today, -10) },
+      { id: 'bill-seed-1', name: 'Wi-Fi subscription', amount: 100000, dueDate: addDays(today, 3), category: 'Internet & Phone', paid: false },
+      { id: 'bill-seed-2', name: 'Spotify & Cloud Storage', amount: 55000, dueDate: addDays(today, 6), category: 'Subscription', paid: false },
+      { id: 'bill-seed-3', name: 'Electricity token', amount: 150000, dueDate: addDays(today, -10), category: 'Electricity', paid: true, paidDate: addDays(today, -10) },
     ],
     goals: [
       { id: 'goal-seed-1', title: 'New laptop fund', subtitle: 'For thesis & productivity', current: 450000, target: 1500000, deadline: 'Mar 2027', color: GOAL_COLORS[0] },
